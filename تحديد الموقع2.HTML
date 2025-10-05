@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تتبع الموقع عن طريق رقم الهاتف</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --accent: #e74c3c;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #7f8c8d;
+            --card-bg: #ffffff;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, 
+
+#2c3e50);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        header h1 {
+
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        
+        header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+        
+        .privacy-note {
+            background: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin: 20px;
+            border-radius: 8px;
+            color: var(--dark);
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .input-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 15px;
+
+            margin: 10px;
+        }
+        
+        .input-section h2 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .result-section {
+            flex: 2;
+            min-width: 300px;
+            padding: 20px;
+            margin: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .map-container {
+            flex: 1;
+            background: #eef2f7;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .map-placeholder {
+            text-align: center;
+            color: var(--gray);
+
+        }
+        
+        .map-placeholder i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .location-info {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .location-info h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item h4 {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .info-item p {
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--dark);
+            color: white;
+        }
+        
+        .disclaimer {
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid var(--accent);
+            padding: 15px;
+            border-radius: 10px;
+
+            margin: 20px 0;
+            color: var(--dark);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-map-marker-alt"></i> متتبع الهاتف</h1>
+            <p>تحديد الموقع الجغرافي عن طريق رقم الهاتف</p>
+        </header>
+        
+        <div class="disclaimer">
+            <h3><i class="fas fa-exclamation-triangle"></i> تنبيه هام</h3>
+            <p>هذا النموذج هو لأغراض演示ية فقط. تتبع موقع شخص بدون موافقته يعتبر انتهاكاً للخصوصية وقد يكون غير قانوني في العديد من البلدان. لا يقوم هذا الموقع بتتبع المواقع فعلياً.</p>
+        </div>
+
+        
+        <div class="main-content">
+            <div class="input-section">
+                <h2><i class="fas fa-phone"></i> أدخل رقم الهاتف</h2>
+                
+                <div class="input-group">
+                    <label for="phoneNumber">رقم الهاتف</label>
+                    <input type="tel" id="phoneNumber" placeholder="مثال: 05XXXXXXXX" pattern="[0-9]{10}">
+                </div>
+                
+                <div class="input-group">
+                    <label for="reason">السبب (اختياري)</label>
+                    <input type="text" id="reason" placeholder="سبب طلب الموقع">
+                </div>
+                
+                <button class="btn btn-primary" onclick="trackLocation()">
+                    <i class="fas fa-search-location"></i> تتبع الموقع
+                </button>
+                
+                <div class="privacy-note">
+                    <h4><i class="fas fa-lock"></i> خصوصيتك مهمة</h4>
+                    <p>نحن لا نخزن أو نشارك أي بيانات شخصية. هذا النموذج لأغراض توضيحية فقط.</p>
+                </div>
+            </div>
+            
+
+            <div class="result-section">
+                <div class="map-container">
+                    <div class="map-placeholder" id="mapPlaceholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>سيظهر الموقع هنا بعد البحث</p>
+                    </div>
+                    <div id="map" style="display: none; width: 100%; height: 100%;"></div>
+                </div>
+                
+                <div class="location-info">
+                    <h3><i class="fas fa-info-circle"></i> معلومات الموقع</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <h4>الدولة</h4>
+                            <p id="country">-</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>المدينة</h4>
+                            <p id="city">-</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>المنطقة</h4>
+                            <p id="area">-</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>مزود الخدمة</h4>
+                            <p id="provider">-</p>
+
+                        </div>
+                        <div class="info-item">
+                            <h4>الإحداثيات</h4>
+                            <p id="coordinates">-</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>الدقة التقريبية</h4>
+                            <p id="accuracy">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>هذا الموقع هو نموذج توضيحي ولا يقوم بتتبع المواقع فعليًا &copy; 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // بيانات وهمية للمواقع
+        const mockLocations = [
+            {
+                country: "السعودية",
+                city: "الرياض",
+                area: "حي السفارات",
+                provider: "STC",
+                coordinates: "24.7136° N, 46.6753° E",
+                accuracy: "1.2 كم"
+
+            },
+            {
+                country: "السعودية",
+                city: "جدة",
+                area: "حي الصفا",
+                provider: "Mobily",
+                coordinates: "21.5433° N, 39.1728° E",
+                accuracy: "0.8 كم"
+            },
+            {
+                country: "السعودية",
+                city: "الدمام",
+                area: "حي الثقبة",
+                provider: "Zain",
+                coordinates: "26.4207° N, 50.0888° E",
+                accuracy: "1.5 كم"
+            },
+            {
+                country: "مصر",
+                city: "القاهرة",
+                area: "مدينة نصر",
+                provider: "Vodafone EG",
+                coordinates: "30.0444° N, 31.2357° E",
+                accuracy: "2.1 كم"
+            },
+            {
+                country: "الإمارات",
+                city: "دبي",
+                area: "دبي مارينا",
+                provider: "Etisalat",
+
+                coordinates: "25.0763° N, 55.1323° E",
+                accuracy: "0.9 كم"
+            }
+        ];
+        
+        // مزودو الخدمة حسب رقم الهاتف
+        const providers = {
+            "05": "STC",
+            "05": "Mobily",
+            "05": "Zain",
+            "01": "Vodafone EG",
+            "05": "Etisalat"
+        };
+        
+        // دالة تتبع الموقع (وهمية)
+        function trackLocation() {
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            
+            // التحقق من صحة رقم الهاتف
+            if (!phoneNumber || phoneNumber.length < 10) {
+                alert("يرجى إدخال رقم هاتف صحيح (10 أرقام على الأقل)");
+                return;
+            }
+            
+            // عرض رسالة تحميل
+            const mapPlaceholder = document.getElementById('mapPlaceholder');
+            mapPlaceholder.innerHTML = '<i class="fas fa-spinner fa-spin"></i><p>جاري البحث عن الموقع...</p>';
+
+            
+            // محاكاة البحث (تأخير لمحاكاة عملية البحث الحقيقية)
+            setTimeout(() => {
+                // اختيار موقع عشوائي من القائمة
+                const randomLocation = mockLocations[Math.floor(Math.random() * mockLocations.length)];
+                
+                // تحديد مزود الخدمة بناء على رقم الهاتف
+                const prefix = phoneNumber.substring(0, 2);
+                randomLocation.provider = providers[prefix] || "غير معروف";
+                
+                // عرض المعلومات
+                document.getElementById('country').textContent = randomLocation.country;
+                document.getElementById('city').textContent = randomLocation.city;
+                document.getElementById('area').textContent = randomLocation.area;
+                document.getElementById('provider').textContent = randomLocation.provider;
+                document.getElementById('coordinates').textContent = randomLocation.coordinates;
+                document.getElementById('accuracy').textContent = randomLocation.accuracy;
+                
+                // تحديث عنصر الخريطة
+                mapPlaceholder.innerHTML = `
+
+                    <i class="fas fa-map-marked-alt" style="color: #e74c3c;"></i>
+                    <p>تم تحديد موقع الرقم ${phoneNumber}</p>
+                    <p>${randomLocation.city}, ${randomLocation.country}</p>
+                `;
+                
+                // إظهار رسالة نجاح
+                alert(`تم تحديد الموقع بنجاح!\n${randomLocation.area}, ${randomLocation.city}`);
+            }, 2000);
+        }
+        
+        // التحقق من صحة رقم الهاتف أثناء الكتابة
+        document.getElementById('phoneNumber').addEventListener('input', function(e) {
+            const input = e.target.value.replace(/\D/g, '').substring(0, 10);
+            e.target.value = input;
+        });
+    </script>
+</body>
+</html>
